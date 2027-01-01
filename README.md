@@ -1,14 +1,14 @@
 # doormat
 
 ```sh
-ssh hi.vageesh.in
+ssh -p 2222 hi.vageesh.in
 ```
 
 Opens my portfolio in your terminal: projects with live status, a bit about me, and a guestbook. There is no shell behind it.
-Most of what knocks on port 22 is a bot looking for one. They get counted.
+Bots knock all day looking for one. They get counted.
 
 Signing the guestbook needs an SSH key, one entry per key. Without a key you can read everything.
-To keep your keys to yourself: `ssh -o PubkeyAuthentication=no hi.vageesh.in`.
+To keep your keys to yourself: `ssh -p 2222 -o PubkeyAuthentication=no hi.vageesh.in`.
 
 Built with Go and [Wish](https://github.com/charmbracelet/wish).
 
@@ -22,9 +22,10 @@ ssh -p 2222 localhost
 On a server:
 
 ```sh
-echo SSH_PORT=22 > .env  # move your own sshd to another port first
 docker compose build --pull && docker compose up -d --wait
 ```
+
+It listens on port 2222. To use 22, move your own sshd to another port first, then put `SSH_PORT=22` in `.env`.
 
 Entries stay hidden until you approve them:
 
