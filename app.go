@@ -273,6 +273,8 @@ func (a app) View() tea.View {
 				help = "s sign   " + help
 			case a.id == "":
 				help += "   to sign, connect with an SSH key"
+			default:
+				help += "   this key has already signed"
 			}
 		}
 	}
