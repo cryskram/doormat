@@ -4,13 +4,11 @@ import (
 	"errors"
 	"io/fs"
 	"sync"
-	"time"
 )
 
-// Bots counts today's connections that never opened the app. Days are UTC.
+// Bots counts the connections that never opened the app, across restarts.
 type Bots struct {
 	path string
-	now  func() time.Time
 
 	mu    sync.Mutex
 	saved tally
@@ -18,12 +16,11 @@ type Bots struct {
 }
 
 type tally struct {
-	Day   string `json:"day"`
-	Count int    `json:"count"`
+	Count int `json:"count"`
 }
 
 func OpenBots(path string) (*Bots, error) {
-	b := &Bots{path: path, now: time.Now}
+	b := &Bots{path: path}
 	if err := readJSON(path, &b.tally); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return nil, err
 	}
@@ -31,23 +28,16 @@ func OpenBots(path string) (*Bots, error) {
 	return b, nil
 }
 
-func (b *Bots) today() *tally {
-	if day := b.now().UTC().Format(time.DateOnly); b.tally.Day != day {
-		b.tally = tally{Day: day}
-	}
-	return &b.tally
-}
-
 func (b *Bots) Add() {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	b.today().Count++
+	b.tally.Count++
 }
 
-func (b *Bots) Today() int {
+func (b *Bots) Total() int {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	return b.today().Count
+	return b.tally.Count
 }
 
 func (b *Bots) Save() error {

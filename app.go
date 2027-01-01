@@ -323,7 +323,7 @@ func (a app) homeView() string {
 		}
 		b.WriteString(row + previews[i] + "\n")
 	}
-	b.WriteString("\n" + faint.Render("bots turned away today: "+thousands(a.site.bots.Today())))
+	b.WriteString("\n" + faint.Render("bots turned away: "+thousands(a.site.bots.Total())))
 	return b.String()
 }
 
