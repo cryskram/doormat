@@ -138,6 +138,7 @@ func (g *gate) admit(conn net.Conn) *visit {
 func (g *gate) turnedAway(v *visit) {
 	if !v.addr.IsLoopback() && !v.addr.IsPrivate() {
 		g.site.bots.Add()
+		log.Printf("bot from %s", v.addr)
 	}
 }
 

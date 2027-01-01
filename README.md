@@ -37,5 +37,5 @@ docker compose exec doormat /doormat approve 3f9a   # or reject, also for entrie
 ## What it stores
 
 The `data` volume holds the server's host key, the guestbook and the bot count. An entry has a name, a message, a date
-and a hash of the key. Passwords and commands that bots try are never recorded. The container log lists visitors' addresses
+and a hash of the key. Passwords and commands that bots try are never recorded. The container log lists the addresses of visitors and bots
 and is rotated. Keep the volume: with a new host key, every returning visitor gets a warning.
