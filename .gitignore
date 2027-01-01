@@ -1,0 +1,5 @@
+/doormat
+/data/
+.env
+# Tests stay on the machine that runs them.
+*_test.go
